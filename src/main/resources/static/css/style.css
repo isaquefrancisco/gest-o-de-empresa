@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #eef2ef;
+  color: #1f2937;
+}
+
+/* ================= MOBILE ================= */
+
+.container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 16px 16px 90px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.header .title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.06);
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.btn.yellow { background: #f4c84a; }
+.btn.green  { background: #b9d8cf; }
+.btn.gray   { background: #e9edf0; }
+
+.small {
+  font-size: 12px;
+  opacity: .8;
+  font-weight: 600;
+}
+
+/* ================= MENU INFERIOR (MOBILE) ================= */
+
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 14px;
+}
+
+.nav .bar {
+  max-width: 420px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #111827;
+  font-size: 12px;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 14px;
+}
+
+.nav a.active {
+  background: #f4c84a;
+  font-weight: 800;
+}
+
+/* ================= DESKTOP ================= */
+
+@media (min-width: 900px) {
+
+  body {
+    display: flex;
+    background: #f3f4f6;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    padding: 30px 20px;
+    position: fixed;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .sidebar a:hover {
+    background: #f3f4f6;
+  }
+
+  .sidebar a.active {
+    background: #f4c84a;
+  }
+
+  /* Esconde menu inferior */
+  .nav {
+    display: none;
+  }
+
+  /* Container principal */
+  .container {
+    margin-left: 260px;
+    padding: 40px;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  /* Dashboard em 2 colunas */
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+}

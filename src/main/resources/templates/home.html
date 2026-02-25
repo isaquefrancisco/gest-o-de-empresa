@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR (desktop) -->
+<div class="sidebar">
+  <a href="/" class="active">Inicio</a>
+  <a href="/clientes">Clientes</a>
+  <a href="/estoque">Estoque</a>
+  <a href="/relatorios">Relatórios</a>
+  <a href="/vendas">Vendas</a>
+<a href="/vendas/nova">Nova Venda</a>
+</div>
+
+<div class="container">
+
+  <div class="header">
+    <div class="title">GESTÃO DA EMPRESA</div>
+  </div>
+
+  <!-- GRID DASHBOARD -->
+  <div class="dashboard-grid">
+
+    <!-- Registrar Venda -->
+    <a href="/vendas/nova" class="card yellow" style="text-decoration:none;">
+      <div style="font-weight:800; font-size:18px;">Registrar Venda</div>
+      <div class="small">Lançar venda rápida</div>
+    </a>
+
+    <!-- Estoque -->
+    <a href="/estoque" class="card" style="background:#c7ded6; text-decoration:none;">
+      <div style="font-weight:800; font-size:18px;">Estoque</div>
+      <div class="small">Alertas de estoque baixo</div>
+    </a>
+
+    <!-- Clientes -->
+    <a href="/clientes" class="card" style="background:#e5e7eb; text-decoration:none;">
+      <div style="font-weight:800; font-size:18px;">Clientes</div>
+      <div class="small">Cadastro e histórico</div>
+    </a>
+
+   <!-- Resumo -->
+<div class="card">
+  <div style="font-weight:800; font-size:18px; margin-bottom:10px;">
+    Resumo simples
+  </div>
+
+  <div class="small">Faturamento total</div>
+  <div style="font-size:28px; font-weight:800; margin-bottom:10px;">
+    R$ <span th:text="${#numbers.formatDecimal(faturamentoTotal, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+  </div>
+
+  <hr style="margin:10px 0; border:none; border-top:1px solid #eee;">
+
+  <div class="small">Total de vendas</div>
+  <div style="font-size:22px; font-weight:800;">
+    <span th:text="${totalVendas}">0</span>
+  </div>
+</div>
+
+  </div>
+
+</div>
+
+<!-- MENU INFERIOR (mobile) -->
+<div class="nav">
+  <div class="bar">
+    <a href="/" class="active">Home</a>
+    <a href="/clientes">Clientes</a>
+    <a href="/estoque">Estoque</a>
+    <a href="/relatorios">Relatórios</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="sidebar">
+  <a href="/" class="active">Inicio</a>
+  <a href="/clientes">Clientes</a>
+  <a href="/estoque">Estoque</a>
+  <a href="/relatorios">Relatórios</a>
+  <a href="/vendas">Vendas</a>
+<a href="/vendas/nova">Nova Venda</a>
+</div>
+
+<div class="container">
+  <div class="header">
+    <div class="title">Clientes</div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <form method="post" action="/clientes" class="grid">
+      <div>
+        <div class="small">Nome</div>
+        <input name="nome" placeholder="Ex: Maria Silva" style="width:100%; padding:12px; border-radius:12px; border:1px solid #e5e7eb;">
+      </div>
+
+      <div>
+        <div class="small">Telefone</div>
+        <input name="telefone" placeholder="Ex: (89) 99999-9999" style="width:100%; padding:12px; border-radius:12px; border:1px solid #e5e7eb;">
+      </div>
+
+      <button class="btn yellow" type="submit" style="border:none; cursor:pointer;">
+        <div>Novo Cliente <div class="small">Salvar no sistema</div></div>
+        <div>＋</div>
+      </button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:800; margin-bottom:10px;">Lista</div>
+
+    <div th:if="${#lists.isEmpty(clientes)}" class="small">
+      Nenhum cliente cadastrado ainda.
+    </div>
+
+    <div th:each="c : ${clientes}" style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid #eef2ef;">
+      <div>
+        <div style="font-weight:800;" th:text="${c.nome}">Nome</div>
+        <div class="small" th:text="${c.telefone}">Telefone</div>
+      </div>
+
+      <form th:action="@{'/clientes/' + ${c.id} + '/excluir'}" method="post">
+        <button type="submit" style="border:none; background:#e9edf0; padding:10px 12px; border-radius:12px; cursor:pointer;">
+          Excluir
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="bar">
+    <a href="/">Home</a>
+    <a class="active" href="/clientes">Clientes</a>
+    <a href="/estoque">Estoque</a>
+    <a href="/relatorios">Relatórios</a>
+  </div>
+</div>
+
+</body>
+</html>

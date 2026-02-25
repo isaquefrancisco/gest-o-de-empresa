@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+  <a href="/" class="active">Inicio</a>
+  <a href="/clientes">Clientes</a>
+  <a href="/estoque">Estoque</a>
+  <a href="/relatorios">Relatórios</a>
+  <a href="/vendas">Vendas</a>
+<a href="/vendas/nova">Nova Venda</a>
+</div>
+
+<div class="container">
+
+  <div class="header">
+    <div class="title">Estoque</div>
+  </div>
+
+  <!-- Cadastro -->
+  <div class="card" style="margin-bottom:12px;">
+    <form method="post" action="/estoque" class="grid">
+      
+      <div>
+        <div class="small">Nome do produto</div>
+        <input name="nome" required
+          style="width:100%; padding:12px; border-radius:12px; border:1px solid #e5e7eb;">
+      </div>
+
+      <div>
+        <div class="small">Quantidade</div>
+        <input type="number" name="quantidade" required
+          style="width:100%; padding:12px; border-radius:12px; border:1px solid #e5e7eb;">
+      </div>
+
+      <div>
+        <div class="small">Preço</div>
+        <input type="number" step="0.01" name="preco" required
+          style="width:100%; padding:12px; border-radius:12px; border:1px solid #e5e7eb;">
+      </div>
+
+      <button class="btn yellow" type="submit" style="border:none; cursor:pointer;">
+        <div>Novo Produto <div class="small">Salvar no sistema</div></div>
+        <div>＋</div>
+      </button>
+
+    </form>
+  </div>
+
+  <!-- Lista -->
+  <div class="card">
+    <div style="font-weight:800; margin-bottom:10px;">Produtos</div>
+
+    <div th:if="${#lists.isEmpty(produtos)}" class="small">
+      Nenhum produto cadastrado ainda.
+    </div>
+
+    <div th:each="p : ${produtos}"
+         style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid #eef2ef;">
+      
+      <div>
+        <div style="font-weight:800;" th:text="${p.nome}">Produto</div>
+        <div class="small">
+          Qtd: <span th:text="${p.quantidade}">0</span> |
+          R$ <span th:text="${p.preco}">0.00</span>
+        </div>
+
+        <!-- Alerta estoque baixo -->
+        <div th:if="${p.quantidade <= 5}"
+             style="color:#b91c1c; font-weight:700; font-size:12px;">
+          ⚠ Estoque baixo
+        </div>
+      </div>
+
+      <form th:action="@{'/estoque/' + ${p.id} + '/excluir'}" method="post">
+        <button type="submit"
+                style="border:none; background:#e9edf0; padding:10px 12px; border-radius:12px; cursor:pointer;">
+          Excluir
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <div class="bar">
+    <a href="/">Home</a>
+    <a href="/clientes">Clientes</a>
+    <a class="active" href="/estoque">Estoque</a>
+    <a href="/relatorios">Relatórios</a>
+  </div>
+</div>
+
+</body>
+</html>

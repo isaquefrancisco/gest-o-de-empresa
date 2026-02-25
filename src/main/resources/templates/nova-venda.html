@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Venda</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR DESKTOP -->
+<div class="sidebar">
+    <a href="/">Inicio</a>
+    <a href="/clientes">Clientes</a>
+    <a href="/estoque">Estoque</a>
+    <a href="/relatorios">Relatórios</a>
+    <a href="/vendas">Vendas</a>
+<a href="/vendas/nova">Nova Venda</a>
+</div>
+
+<div class="container">
+
+    <div class="header">
+        <div class="title">Registrar Nova Venda</div>
+    </div>
+
+    <div th:if="${erro}"
+     style="background:#fee2e2; color:#991b1b; padding:12px; border-radius:12px; margin-bottom:15px; font-weight:600;">
+    <span th:text="${erro}"></span>
+</div>
+
+    <div class="card">
+
+        <form th:action="@{/vendas/salvar}" method="post" class="dashboard-grid">
+
+            <!-- Cliente -->
+            <div>
+                <label class="small">Cliente</label>
+                <select name="clienteId" required style="width:100%; padding:10px; border-radius:10px; margin-top:5px;">
+                    <option value="">Selecione</option>
+                    <option th:each="cliente : ${clientes}"
+                            th:value="${cliente.id}"
+                            th:text="${cliente.nome}">
+                    </option>
+                </select>
+            </div>
+
+            <!-- Produto -->
+            <div>
+                <label class="small">Produto</label>
+                <select name="produtoId" required style="width:100%; padding:10px; border-radius:10px; margin-top:5px;">
+                    <option value="">Selecione</option>
+                    <option th:each="produto : ${produtos}"
+                            th:value="${produto.id}"
+                            th:text="${produto.nome}">
+                    </option>
+                </select>
+            </div>
+
+            <!-- Quantidade -->
+            <div>
+                <label class="small">Quantidade</label>
+                <input type="number" name="quantidade" min="1" required
+                       style="width:100%; padding:10px; border-radius:10px; margin-top:5px;">
+            </div>
+
+            <!-- Botão -->
+            <div style="display:flex; align-items:flex-end;">
+                <button type="submit"
+                        style="width:100%; padding:12px; border:none; border-radius:12px; font-weight:700; background:#f4c84a; cursor:pointer;">
+                    Salvar Venda
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- MENU MOBILE -->
+<div class="nav">
+    <div class="bar">
+        <a href="/">Home</a>
+        <a href="/clientes">Clientes</a>
+        <a href="/estoque">Estoque</a>
+        <a href="/vendas" class="active">Vendas</a>
+    </div>
+</div>
+
+</body>
+</html>

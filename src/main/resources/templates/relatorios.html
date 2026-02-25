@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatórios</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="/" class="active">Inicio</a>
+  <a href="/clientes">Clientes</a>
+  <a href="/estoque">Estoque</a>
+  <a href="/relatorios">Relatórios</a>
+  <a href="/vendas">Vendas</a>
+<a href="/vendas/nova">Nova Venda</a>
+</div>
+
+<div class="container">
+
+    <div class="header">
+        <div class="title">Relatórios Gerenciais</div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <div class="small">Faturamento Total</div>
+            <h2 th:text="'R$ ' + ${#numbers.formatDecimal(faturamentoTotal,1,'POINT',2,'COMMA')}"></h2>
+        </div>
+
+        <div class="card">
+            <div class="small">Total de Vendas</div>
+            <h2 th:text="${totalVendas}"></h2>
+        </div>
+
+        <div class="card">
+            <div class="small">Itens Vendidos</div>
+            <h2 th:text="${totalItensVendidos}"></h2>
+        </div>
+
+        <div class="card">
+            <div class="small">Produtos com Estoque Baixo</div>
+            <h2 th:text="${estoqueBaixo}"></h2>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
